@@ -114,11 +114,11 @@ section{padding:96px 5%}
 
 <header class="hero">
 <div class="hero-tag">Formação para treinadores</div>
-<div class="selo selo-aberto">Inscrições abertas</div>
+<div class="selo selo-breve">Edição a decorrer</div>
 <h1 class="hero-title">O atleta sob <em>pressão</em></h1>
 <p class="hero-sub">A competição não se ganha só com preparação física.</p>
-<div class="hero-meta"><span>30 horas</span><span>3 módulos</span><span>100% online</span><span>21 de novembro a 19 de dezembro de 2026</span><span>Inscrições até 16 de novembro</span></div>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfE6wh8UTyI6BSSVf78qF4jxj30_LHBvAFBD9bYDB3Urk1B9Q/viewform" target="_blank" rel="noopener">Inscrever-me</a>
+<div class="hero-meta"><span>30 horas</span><span>3 módulos</span><span>100% online</span><span>21 de novembro a 19 de dezembro de 2026</span><span>Inscrições encerradas a 16 de novembro</span></div>
+<a class="btn" href="#aviso">Avisa-me da próxima edição</a>
 </header>
 
 <section>
@@ -153,12 +153,20 @@ section{padding:96px 5%}
 
 <section style="padding-top:0">
 <div class="inner">
-<div class="fbox" id="inscricao">
-<p class="s-tag">Inscrição</p>
-<h2 class="s-tit" style="margin-bottom:14px">O Atleta sob Pressão · 21 de novembro a 19 de dezembro de 2026</h2>
-<p class="s-txt">A inscrição faz-se num formulário curto: dados pessoais, contactos, clube e cédula de treinador. Depois de o enviares recebes um email com o valor e os dados de pagamento. Se tens um código de parceria do teu clube, associação ou federação, indica-o no formulário.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfE6wh8UTyI6BSSVf78qF4jxj30_LHBvAFBD9bYDB3Urk1B9Q/viewform" target="_blank" rel="noopener">Inscrever-me</a>
-<p class="f-nota">Inscrições até 16 de novembro. Vagas limitadas. Dúvidas: <a href="mailto:formacao@verticeacademy.eu" style="color:var(--dourado)">formacao@verticeacademy.eu</a></p>
+<div class="fbox" id="aviso">
+<p class="s-tag">Próxima edição</p>
+<h2 class="s-tit" style="margin-bottom:14px">Avisa-me quando abrir</h2>
+<p class="s-txt">A edição de 21 de novembro a 19 de dezembro de 2026 está a decorrer e as inscrições fecharam a 16 de novembro. Deixa o teu contacto e sou eu a avisar-te quando a próxima edição abrir, antes de qualquer divulgação pública. Sem compromisso.</p>
+<form class="f-form" id="avisoForm" novalidate>
+<input class="f-input" type="text" name="nome" placeholder="O teu nome" required>
+<input class="f-input" type="email" name="email" placeholder="O teu melhor email" required>
+<input class="f-input" type="text" name="clube" placeholder="Clube ou modalidade (opcional)">
+<div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="botcheck" tabindex="-1" value="" autocomplete="off"></div>
+<button class="btn" type="submit" id="avisoBtn">Avisa-me quando abrir</button>
+<p class="f-ok" id="avisoOk" hidden>Ficaste registado. Aviso-te assim que abrir. ✦</p>
+<p class="f-err" id="avisoErr" hidden>Não consegui registar o teu contacto. Escreve para <a href="mailto:formacao@verticeacademy.eu">formacao@verticeacademy.eu</a> que eu trato disto.</p>
+<p class="f-nota">Uso o teu contacto apenas para te avisar sobre este curso. Não te inscrevemos em lista nenhuma. Dúvidas: <a href="mailto:formacao@verticeacademy.eu" style="color:var(--dourado)">formacao@verticeacademy.eu</a></p>
+</form>
 </div>
 </div>
 </section>
@@ -183,10 +191,43 @@ section{padding:96px 5%}
 </div>
 <div class="sf-bottom">
 <div class="sf-copy">© 2026 Vértice Academy · Andrea Antunes · ENI</div>
-<div class="sf-copy"><a href="../politica-privacidade.html">Política de Privacidade</a> · <a href="../termos-condicoes.html">Termos e Condições</a></div>
+<div class="sf-copy"><a href="../politica-privacidade.html">Política de Privacidade</a> · <a href="../termos-condicoes.html">Termos e Condições</a> · <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
 </div>
 </footer>
-
+<script>
+var _f=document.getElementById("avisoForm");
+if(_f){
+_f.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(_f.botcheck.value){return;}
+  var btn=document.getElementById("avisoBtn"),ok=document.getElementById("avisoOk"),err=document.getElementById("avisoErr");
+  if(!_f.nome.value.trim()||!_f.email.value.trim()){_f.reportValidity();return;}
+  ok.hidden=true;err.hidden=true;btn.disabled=true;btn.textContent="A registar...";
+  fetch("https://api.web3forms.com/submit",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+      access_key:"a31fb162-c6b8-4443-b701-c9d86a07116e",
+      subject:"[Lista de espera] O Atleta sob Pressão (próxima edição) - "+_f.nome.value.trim(),
+      from_name:"Vertice Academy",
+      nome:_f.nome.value.trim(),
+      email:_f.email.value.trim(),
+      clube:_f.clube.value.trim(),
+      curso:"O Atleta sob Pressão (próxima edição)",
+      replyto:_f.email.value.trim()
+    })
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.success){
+      ok.hidden=false;btn.textContent="Registado ✦";
+      _f.nome.value="";_f.email.value="";_f.clube.value="";
+    } else { throw new Error(d&&d.message?d.message:"sem sucesso"); }
+  }).catch(function(erro){
+    console.error("Lista de espera:",erro);
+    err.hidden=false;btn.disabled=false;btn.textContent="Tentar de novo";
+  });
+});
+}
+</script>
 <script>
 var _navToggle=document.getElementById("navToggle"),_navLinks=document.getElementById("navLinks");
 if(_navToggle&&_navLinks){
