@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Comunicación Positiva | Vértice Academy</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<meta name="description" content="Curso online de Comunicación Positiva: 5 módulos a tu ritmo. Comunica con asertividad, empatía e impacto, con Andrea Antunes · Vértice Academy."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--preto:#0C0C0F;--dourado:#B8962E;--hdourado-claro:#D4B86A;--creme:#F5F0E8;--cinzento:#2A2A30;--branco:#FAFAF8}
+  *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--preto);color:var(--branco)}
+a{text-decoration:none}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--preto);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;border-bottom:1px solid rgba(184,150,46,.2)}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-text span:first-child{font-weight:600;font-size:16px;letter-spacing:3px;color:var(--branco);text-transform:uppercase}
+.nav-logo-text span:last-child{font-weight:300;font-size:10px;letter-spacing:5px;color:var(--dourado);text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:24px}.nav-cta{border:1px solid var(--dourado);color:var(--dourado);padding:9px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;text-decoration:none;transition:.3s}.nav-cta:hover{background:var(--dourado);color:var(--preto)}@media(max-width:600px){.nav-cta{display:none}}
+.nav-back{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--branco);opacity:.85;transition:.3s}
+.nav-back:hover{opacity:1;color:var(--dourado)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 5% 90px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 30%,rgba(184,150,46,.10) 0%,transparent 65%);pointer-events:none}
+  .hero-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--dourado);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-tag::before,.hero-tag::after{content:'';width:32px;height:1px;background:var(--dourado);opacity:.5}
+  .hero-titulo{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,8vw,92px);font-weight:300;line-height:1.05;margin-bottom:20px}
+.hero-titulo em{display:block;font-style:italic;color:var(--dourado)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,26px);font-style:italic;color:rgba(250,250,248,.7);margin-bottom:40px;max-width:560px}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;margin-bottom:48px}
+.hero-meta span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,250,248,.72)}
+.hero-meta span::before{content:'';display:inline-block;width:5px;height:5px;background:var(--dourado);border-radius:50%;margin-right:10px;vertical-align:middle}
+  section{padding:100px 5%}
+.s-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--dourado);margin-bottom:18px;text-align:center}
+.s-titulo{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,48px);font-weight:300;line-height:1.2;text-align:center;margin-bottom:24px}
+.wrap{max-width:900px;margin:0 auto}
+.obj{background:var(--cinzento);padding:48px;border-left:2px solid var(--dourado);font-size:18px;line-height:1.8;color:rgba(250,250,248,.8);font-weight:300}
+#modulos{background:#08080B}
+.mod{display:flex;gap:28px;align-items:flex-start;padding:36px 0;border-bottom:1px solid rgba(250,250,248,.08)}
+.mod:last-child{border-bottom:none}
+.mod-num{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:300;color:var(--dourado-claro);line-height:1;flex-shrink:0;min-width:80px}
+.mod-titulo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--branco);margin-bottom:8px}
+.mod-desc{font-size:14px;line-height:1.7;color:rgba(250,250,248,.55);font-weight:300}
+#formadora{background:var(--creme);color:var(--preto)}
+  .fm{max-width:780px;margin:0 auto;text-align:center}
+.fm-nome{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:400;margin-bottom:8px}
+.fm-role{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dourado);margin-bottom:24px}
+.fm-bio{font-size:17px;line-height:1.9;color:rgba(12,12,15,.7);font-weight:300}
+#cta{background:var(--dourado);color:var(--preto);text-align:center}
+  .cta-badge{font-size:10px;letter-spacing:4px;text-transform:uppercase;background:var(--preto);color:var(--dourado);padding:6px 16px;display:inline-block;margin-bottom:24px;font-weight:500}
+.cta-titulo{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;line-height:1.2;margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto}
+.cta-desc{font-size:17px;line-height:1.7;color:rgba(12,12,15,.75);font-weight:300;max-width:560px;margin:0 auto 40px}
+.btn-cta{background:var(--preto);color:var(--dourado);padding:18px 48px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;display:inline-block;transition:.3s}
+.btn-cta:hover{background:#1a1a1f;transform:translateY(-2px)}
+/* Rodapé único */
+.sf{background:#06060A;padding:60px 5% 40px;text-align:left;font-family:'Inter',sans-serif;border-top:1px solid rgba(184,150,46,.15)}
+.sf-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid rgba(250,250,248,.08)}
+.sf-marca{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sf-nome{font-weight:600;font-size:14px;letter-spacing:3px;color:#FAFAF8;text-transform:uppercase;margin-bottom:2px;line-height:1.2}
+.sf-sub{font-size:10px;letter-spacing:4px;color:#B8962E;text-transform:uppercase;line-height:1.2}
+.sf-tag{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(250,250,248,.4);line-height:1.6;max-width:420px;margin:0}
+.sf-titulo{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#B8962E;margin:0 0 20px;font-weight:500}
+.sf-links{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0;padding:0}.sf-links li{margin:0;padding:0}
+.sf-links a,.sf-contact a{text-decoration:none;color:rgba(250,250,248,.5);font-size:14px;transition:color .2s}
+.sf-links a:hover,.sf-contact a:hover{color:#B8962E}
+.sf-contact{display:flex;flex-direction:column;gap:12px}
+.sf-bottom{max-width:1100px;margin:32px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.sf-copy{font-size:12px;color:rgba(250,250,248,.25)}.sf-copy a{color:inherit;text-decoration:none}.sf-copy a:hover{color:#B8962E}
+@media(max-width:900px){.sf-inner{grid-template-columns:1fr;gap:40px}}
+</style>
+  <link rel="canonical" href="https://verticeacademy.eu/es/comunicacao-positiva.html"/>
+<link rel="alternate" hreflang="pt-PT" href="https://verticeacademy.eu/comunicacao-positiva.html"/>
+<link rel="alternate" hreflang="es" href="https://verticeacademy.eu/es/comunicacao-positiva.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="es_ES"/>
+<meta property="og:site_name" content="Vértice Academy"/>
+<meta property="og:title" content="Comunicación Positiva"/>
+<meta property="og:description" content="Curso online de Comunicación Positiva: 5 módulos a tu ritmo. Comunica con asertividad, empatía e impacto, con Andrea Antunes · Vértice Academy."/>
+<meta property="og:url" content="https://verticeacademy.eu/es/comunicacao-positiva.html"/>
+<meta property="og:image" content="https://verticeacademy.eu/img/partilha.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8223366e610f42b29c649e4c6ad1db19"}'></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Comunicación Positiva","description":"Curso online de Comunicación Positiva: 5 módulos a tu ritmo. Comunica con asertividad, empatía e impacto, con Andrea Antunes · Vértice Academy.","url":"https://verticeacademy.eu/es/comunicacao-positiva.html","inLanguage":"es","provider":{"@type":"EducationalOrganization","@id":"https://verticeacademy.eu/#org","name":"Vértice Academy","url":"https://verticeacademy.eu/"},"offers":{"@type":"Offer","category":"Paid","price":"67","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://verticeacademy.eu/es/comunicacao-positiva.html"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT15H","instructor":{"@type":"Person","@id":"https://verticeacademy.eu/#andrea","name":"Andrea Antunes"}}}</script>
+<style>@media(max-width:600px){.nav-right{gap:12px!important;margin-left:12px}.nav-right .nav-back{font-size:10px;letter-spacing:1px;text-align:right}}</style>
+</head>
+  <body>
+  <nav>
+  <a href="index.html" class="nav-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true"><line x1="18" y1="4" x2="18" y2="28" stroke="#FAFAF8" stroke-width="1.5"/><polyline points="10,12 18,4 26,12" fill="none" stroke="#FAFAF8" stroke-width="1.5"/><line x1="8" y1="28" x2="28" y2="28" stroke="#FAFAF8" stroke-width="1.5"/><rect x="15.5" y="26.5" width="5" height="5" fill="#B8962E"/></svg><div class="nav-logo-text"><span>Vértice</span><span>Academy</span></div></a>
+  <div class="nav-right"><a href="index.html#contacto" class="nav-cta">Habla conmigo</a><a href="pessoas.html#cursos" class="nav-back">Todos los cursos</a><span class="lang-sw" style="display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap"><a href="../comunicacao-positiva.html" hreflang="pt-PT" lang="pt" title="Versão em português" style="color:#FAFAF8;opacity:.85;text-decoration:none;font-size:11px;letter-spacing:1.5px">PT</a><span style="color:rgba(250,250,248,.35)">|</span><span style="color:#B8962E;font-weight:600" aria-current="true">ES</span></span></div>
+  </nav>
+  <header class="hero">
+  <p class="hero-tag">Formación 05</p>
+<h1 class="hero-titulo">Comunicación<em>Positiva</em></h1>
+<p class="hero-sub">Conecta, Inspira y Transforma con las Palabras</p>
+<div class="hero-meta">
+<span>Online · Asíncrona</span>
+<span>5 Módulos</span>
+<span>15 Horas</span>
+</div>
+</header>
+<section id="objetivo">
+<p class="s-tag">El Propósito</p>
+<h2 class="s-titulo">Para qué sirve esta formación</h2>
+  <div class="wrap">
+  <div class="obj">Decir lo que necesitas sin herir ni ceder, escuchar de manera que la otra persona se sienta escuchada y construir relaciones en las que se puede hablar de todo. Vídeos, lecturas y ejercicios prácticos, con metodología conductual aplicada y resultados desde la primera semana.</div>
+  </div>
+  </section>
+  <section id="modulos">
+  <p class="s-tag">El Programa</p>
+  <h2 class="s-titulo">5 Módulos · 15 Horas</h2>
+<div class="wrap">
+<div class="mod"><div class="mod-num">01</div><div><h3 class="mod-titulo">Fundamentos de la Comunicación</h3><p class="mod-desc">Modelo comunicacional · regla de Mehrabian · los 4 estilos comunicativos · barreras internas.</p></div></div>
+  <div class="mod"><div class="mod-num">02</div><div><h3 class="mod-titulo">Comunicación Asertiva</h3><p class="mod-desc">Derechos asertivos · técnica DESC · límites sanos · el poder del no.</p></div></div>
+  <div class="mod"><div class="mod-num">03</div><div><h3 class="mod-titulo">Escucha Activa y Comunicación Empática</h3><p class="mod-desc">Los 5 niveles de escucha · paráfrasis y validación · comunicación no violenta · preguntas poderosas.</p></div></div>
+  <div class="mod"><div class="mod-num">04</div><div><h3 class="mod-titulo">Lenguaje Positivo y Constructivo</h3><p class="mod-desc">Neurociencia del lenguaje · feedback eficaz · técnica del sándwich · elogio específico.</p></div></div>
+<div class="mod"><div class="mod-num">05</div><div><h3 class="mod-titulo">Storytelling y Comunicación de Impacto</h3><p class="mod-desc">Viaje del héroe · storytelling personal · presencia comunicativa · plan de 30 días.</p></div></div>
+</div>
+</section>
+<section id="formadora">
+<div class="fm">
+<p class="s-tag">La Formadora</p>
+  <h2 class="fm-nome">Andrea Antunes</h2>
+  <p class="fm-role">Trabajadora social desde hace 29 años &middot; Formadora certificada por el IEFP desde hace 25 &middot; Fundadora de Vértice Academy</p>
+<p class="fm-bio">Licenciada en Trabajo Social, con posgrados en Recursos Humanos y en Bienestar, Inteligencia Emocional y Psicología Positiva, y tres años de formación en Counselling en el Enfoque Centrado en la Persona (Carl Rogers). Desde hace casi tres décadas acompaña a personas y equipos en procesos de cambio, con una metodología conductual aplicada: herramientas concretas para responder en vez de reaccionar.</p>
+</div>
+</section>
+<section id="investimento" style="background:var(--preto)"><p class="s-tag">Inversión</p><div style="font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,84px);font-weight:300;text-align:center;color:var(--branco);line-height:1;margin-bottom:18px">67&nbsp;€</div><p style="max-width:620px;margin:0 auto;text-align:center;font-size:16px;line-height:1.8;color:rgba(250,250,248,.7);font-weight:300">Acceso completo al curso: 5 módulos, 15 horas a tu ritmo, ejercicios prácticos y plan personal a 90 días.</p><div style="text-align:center;margin-top:34px"><a href="https://buy.stripe.com/cNicN5az70EA3ZJ52yak005" target="_blank" rel="noopener" style="background:var(--dourado);color:var(--preto);padding:18px 48px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;display:inline-block">Inscribirme ahora &middot; 67&nbsp;€</a></div><p style="text-align:center;margin-top:20px;font-size:12px;color:rgba(250,250,248,.45)">Pago seguro con tarjeta. Tras la compra recibes tu acceso a la plataforma en un plazo máximo de 24 horas desde el pago.</p><p style="text-align:center;max-width:600px;margin:34px auto 0;font-size:14px;line-height:1.9;color:rgba(250,250,248,.55);font-weight:300">Este curso forma parte del <strong style="font-weight:400;color:var(--dourado)">Recorrido Completo</strong>. Los cinco cursos por 197&nbsp;€. <a href="https://buy.stripe.com/fZu4gzePn0EAbsbcv0ak000" target="_blank" rel="noopener" style="color:var(--dourado);border-bottom:1px solid rgba(184,150,46,.5)">Ver el recorrido &rarr;</a></p></section><section id="cta">
+<span class="cta-badge">Primer Paso</span>
+<h2 class="cta-titulo">¿Comunicas lo que quieres decir, o lo que te sale en el momento?</h2>
+<p class="cta-desc">Descarga la guía de Comunicación Positiva y da el primer paso antes de la formación.</p>
+  <a href="guia-comunicacao-positiva.html" target="_blank" rel="noopener" class="btn-cta">Quiero la guía</a>
+  <a href="mailto:formacao@verticeacademy.eu?subject=Quiero%20saber%20m%C3%A1s%20sobre%20la%20formaci%C3%B3n%20de%20Comunicaci%C3%B3n%20Positiva" class="btn-cta" style="margin-top:16px;background:transparent;color:var(--preto);border:1.5px solid var(--preto);">Saber más sobre la formación</a>
+  </section>
+  <footer class="sf">
+<div class="sf-inner">
+<div>
+<div class="sf-marca"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><line x1="18" y1="4" x2="18" y2="28" stroke="#FAFAF8" stroke-width="1.5"/><polyline points="10,12 18,4 26,12" fill="none" stroke="#FAFAF8" stroke-width="1.5"/><line x1="8" y1="28" x2="28" y2="28" stroke="#FAFAF8" stroke-width="1.5"/><rect x="15.5" y="26.5" width="5" height="5" fill="#B8962E"/></svg><div><div class="sf-nome">Vértice</div><div class="sf-sub">Academy</div></div></div>
+<p class="sf-tag">“El momento en que decides responder en vez de reaccionar, ese es tu vértice.”</p>
+</div>
+<div>
+<div class="sf-titulo">Navegación</div>
+<ul class="sf-links">
+<li><a href="pessoas.html#cursos">Cursos Online</a></li>
+<li><a href="inscricao/index.html">Entrenadores</a></li>
+<li><a href="mentoria.html">Mentoría</a></li>
+<li><a href="index.html#livro">Libro</a></li>
+<li><a href="index.html#sobre">Sobre Vértice</a></li>
+<li><a href="empresas.html#solucoes">Formación</a></li>
+<li><a href="index.html#contacto">Contacto</a></li>
+</ul>
+</div>
+<div>
+<div class="sf-titulo">Contacto</div>
+<div class="sf-contact">
+<a href="mailto:andrea@verticeacademy.eu">andrea@verticeacademy.eu</a>
+<a href="mailto:formacao@verticeacademy.eu">formacao@verticeacademy.eu</a>
+</div>
+</div>
+</div>
+<div class="sf-bottom">
+<div class="sf-copy">© 2026 Vértice Academy · Andrea Antunes · ENI</div>
+<div class="sf-copy"><a href="politica-privacidade.html">Política de Privacidad</a> · <a href="termos-condicoes.html">Términos y Condiciones</a> · <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener">Livro de Reclamações</a></div>
+</div>
+</footer>
+  </body>
+  </html>
