@@ -117,11 +117,11 @@ section{padding:96px 5%}
 
 <header class="hero">
 <div class="hero-tag">Formación para familiares y cuidadores</div>
-<div class="selo selo-aberto">En curso</div>
+<div class="selo selo-breve">En curso · inscripciones cerradas</div>
 <h1 class="hero-title">¿Quién cuida de ti, <em>familia?</em></h1>
 <p class="hero-sub">Todo el mundo cuida del deportista. ¿Quién cuida de ti?</p>
-<div class="hero-meta"><span>30 horas</span><span>5 módulos</span><span>100% online</span><span>Del 5 de diciembre de 2026 al 9 de enero de 2027</span><span>Acreditación FGP/IPDJ</span><span>¿Aún quieres entrar? Habla conmigo</span></div>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScx2KWYBwlA-WLgm4JiBEkkCEuvhqw45TgabIayXvcBkg4LzA/viewform" target="_blank" rel="noopener">Inscribirme</a>
+<div class="hero-meta"><span>30 horas</span><span>5 módulos</span><span>100% online</span><span>Del 5 de diciembre de 2026 al 9 de enero de 2027</span><span>Acreditación FGP/IPDJ</span><span>Inscripciones cerradas</span></div>
+<a class="btn" href="#aviso">Avísame de la próxima edición</a>
 </header>
 
 <section>
@@ -158,13 +158,21 @@ section{padding:96px 5%}
 
 <section style="padding-top:0">
 <div class="inner">
-<div class="fbox" id="inscricao">
-<p class="s-tag">Inscripción</p>
-<h2 class="s-tit" style="margin-bottom:14px">¿Quién Cuida de Ti, Familia? · Del 5 de diciembre de 2026 al 9 de enero de 2027</h2>
-<p class="s-txt">La inscripción se hace en un formulario breve: datos personales, contactos y el club de tu hijo o de tu hija. El importe de la inscripción es de 150 €. Después de enviar el formulario recibes un email con los datos de pago. Si tienes un código de colaboración del club, indícalo en el formulario.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScx2KWYBwlA-WLgm4JiBEkkCEuvhqw45TgabIayXvcBkg4LzA/viewform" target="_blank" rel="noopener">Inscribirme</a>
-<p class="f-nota">La formación empezó el 5 de diciembre y está en curso. Si aún quieres entrar, habla conmigo: <a href="mailto:formacao@verticeacademy.eu" style="color:var(--dourado)">formacao@verticeacademy.eu</a></p>
-<p class="f-nota">Cancelaciones: si te das de baja hasta 7 días antes del inicio, el importe pagado queda como crédito para otra formación de Vértice Academy, válido durante 12 meses. A partir de ahí, la inscripción no es reembolsable ni transferible.</p>
+<div class="fbox" id="aviso">
+<p class="s-tag">Próxima edición</p>
+<h2 class="s-tit" style="margin-bottom:14px">Avísame cuando se abra</h2>
+<p class="s-txt">La edición que empezó el 5 de diciembre está en curso y las inscripciones están cerradas. Deja tu contacto y seré yo quien te avise cuando se abra la próxima edición. Sin compromiso.</p>
+<form class="f-form" id="avisoForm" novalidate>
+<input class="f-input" type="text" name="nome" placeholder="Tu nombre" required>
+<input class="f-input" type="email" name="email" placeholder="Tu mejor email" required>
+<input class="f-input" type="text" name="clube" placeholder="Club o modalidad (opcional)">
+<div style="position:absolute;left:-5000px" aria-hidden="true"><input type="text" name="botcheck" tabindex="-1" value="" autocomplete="off"></div>
+<button class="btn" type="submit" id="avisoBtn">Avísame cuando se abra</button>
+<p class="f-ok" id="avisoOk" hidden>Has quedado registrado. Te aviso en cuanto se abra. ✦</p>
+<p class="f-err" id="avisoErr" hidden>No he podido registrar tu contacto. Escribe a <a href="mailto:formacao@verticeacademy.eu">formacao@verticeacademy.eu</a> y yo me encargo.</p>
+<p class="f-nota">Uso tu contacto solo para avisarte sobre este curso. No te apuntamos a ninguna lista. Dudas: <a href="mailto:formacao@verticeacademy.eu" style="color:var(--dourado)">formacao@verticeacademy.eu</a></p>
+</form>
+<p class="f-nota">Para quien ya está inscrito, cancelaciones: si te das de baja hasta 7 días antes del inicio, el importe pagado queda como crédito para otra formación de Vértice Academy, válido durante 12 meses. A partir de ahí, la inscripción no es reembolsable ni transferible.</p>
 </div>
 </div>
 </section>
@@ -193,6 +201,40 @@ section{padding:96px 5%}
 </div>
 </footer>
 
+<script>
+var _f=document.getElementById("avisoForm");
+if(_f){
+_f.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(_f.botcheck.value){return;}
+  var btn=document.getElementById("avisoBtn"),ok=document.getElementById("avisoOk"),err=document.getElementById("avisoErr");
+  if(!_f.nome.value.trim()||!_f.email.value.trim()){_f.reportValidity();return;}
+  ok.hidden=true;err.hidden=true;btn.disabled=true;btn.textContent="Registrando...";
+  fetch("https://api.web3forms.com/submit",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({
+      access_key:"a31fb162-c6b8-4443-b701-c9d86a07116e",
+      subject:"[Lista de espera ES] Quem Cuida de Ti, Família? (próxima edição) - "+_f.nome.value.trim(),
+      from_name:"Vertice Academy",
+      nome:_f.nome.value.trim(),
+      email:_f.email.value.trim(),
+      clube:_f.clube.value.trim(),
+      curso:"Quem Cuida de Ti, Família? (próxima edição)",
+      replyto:_f.email.value.trim()
+    })
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.success){
+      ok.hidden=false;btn.textContent="Registrado \u2726";
+      _f.nome.value="";_f.email.value="";_f.clube.value="";
+    } else { throw new Error(d&&d.message?d.message:"sem sucesso"); }
+  }).catch(function(erro){
+    console.error("Lista de espera:",erro);
+    err.hidden=false;btn.disabled=false;btn.textContent="Intentar de nuevo";
+  });
+});
+}
+</script>
 <script>
 var _navToggle=document.getElementById("navToggle"),_navLinks=document.getElementById("navLinks");
 if(_navToggle&&_navLinks){
