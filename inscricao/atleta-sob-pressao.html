@@ -99,6 +99,12 @@ section{padding:96px 5%}
 .nav-cta{display:none}
 }
 @media(max-width:600px){nav{padding:0 4%;height:64px}.nav-logo-text span:first-child{font-size:14px}}
+.dz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:34px}
+.dz{border-left:2px solid var(--dourado);background:rgba(245,240,232,.05);padding:28px 26px;display:flex;flex-direction:column}
+.dz-q{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.5;font-style:italic;color:var(--creme);flex:1}
+.dz-q em{font-style:normal}
+.dz-n{margin-top:20px;font-size:13px;font-weight:500;color:var(--branco)}
+.dz-n small{display:block;font-weight:300;font-size:12px;line-height:1.6;color:rgba(250,250,248,.65);margin-top:3px}
 </style>
 <meta property="og:image" content="https://verticeacademy.eu/img/partilha.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -117,10 +123,10 @@ section{padding:96px 5%}
 
 <header class="hero">
 <div class="hero-tag">Formação para treinadores</div>
-<div class="selo selo-breve">Edição a decorrer</div>
+<div class="selo selo-breve">Edição concluída</div>
 <h1 class="hero-title">O atleta sob <em>pressão</em></h1>
 <p class="hero-sub">A competição não se ganha só com preparação física.</p>
-<div class="hero-meta"><span>30 horas</span><span>3 módulos</span><span>100% online</span><span>21 de novembro a 19 de dezembro de 2026</span><span>Inscrições encerradas a 16 de novembro</span></div>
+<div class="hero-meta"><span>30 horas</span><span>3 módulos</span><span>100% online</span><span>21 de novembro a 19 de dezembro de 2026</span><span>Edição concluída a 19 de dezembro</span></div>
 <a class="btn" href="#aviso">Avisa-me da próxima edição</a>
 </header>
 
@@ -154,12 +160,22 @@ section{padding:96px 5%}
 </div>
 </section>
 
+<section style="padding-top:0" id="testemunhos">
+<div class="inner">
+<p class="s-tag">Quem já fez o curso</p>
+<h2 class="s-tit">O que fica depois do curso</h2>
+<div class="dz-grid">
+<div class="dz"><p class="dz-q">&ldquo;Sinto que é fundamental conhecer o estado anímico dos nossos atletas: é, geralmente, aí que os perdemos, devido ao stress e à pressão. Quem me dera ter tido esta experiência antes; assim, teria conseguido lidar melhor com algumas situações.&rdquo;</p><p class="dz-n">Sebastián León<small>O Atleta sob Pressão · dezembro de 2026</small></p></div>
+</div>
+</div>
+</section>
+
 <section style="padding-top:0">
 <div class="inner">
 <div class="fbox" id="aviso">
 <p class="s-tag">Próxima edição</p>
 <h2 class="s-tit" style="margin-bottom:14px">Avisa-me quando abrir</h2>
-<p class="s-txt">A edição de 21 de novembro a 19 de dezembro de 2026 está a decorrer e as inscrições fecharam a 16 de novembro. Deixa o teu contacto e sou eu a avisar-te quando a próxima edição abrir, antes de qualquer divulgação pública. Sem compromisso.</p>
+<p class="s-txt">A edição de 21 de novembro a 19 de dezembro de 2026 terminou. Deixa o teu contacto e sou eu a avisar-te quando a próxima edição abrir, antes de qualquer divulgação pública. Sem compromisso.</p>
 <form class="f-form" id="avisoForm" novalidate>
 <input class="f-input" type="text" name="nome" placeholder="O teu nome" required>
 <input class="f-input" type="email" name="email" placeholder="O teu melhor email" required>
