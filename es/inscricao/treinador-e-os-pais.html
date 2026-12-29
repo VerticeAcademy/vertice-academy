@@ -159,6 +159,7 @@ section{padding:96px 5%}
 <div class="mod"><div class="mod-n">03</div><div class="mod-t">La Conversación Difícil y Cuándo Escala</div><div class="mod-h">10 horas</div></div>
 </div>
 <div class="aviso">Formación 100% asíncrona en la plataforma Moodle de Vértice Academy. Evaluación mediante reflexión escrita en cada módulo, mini test de corrección automática y un plan de aplicación a 30, 60 y 90 días. Formación continua acreditada por el IPDJ con 3 UC para el TPTD, a través de la Federación de Gimnasia de Portugal.</div>
+<div class="aviso siglas" style="margin-top:18px"><strong>Qué significan las siglas.</strong> <strong>TPTD</strong>: el título profesional de entrenador deportivo en Portugal. <strong>UC</strong>: unidades de crédito de formación continua, necesarias para renovar ese título. <strong>IPDJ</strong>: el Instituto Portugués del Deporte y la Juventud. <strong>FGP</strong>: la Federación de Gimnasia de Portugal. Son créditos del sistema portugués: si entrenas en otro país, consulta con tu federación si puede reconocerlos.</div>
 </div>
 </section>
 
@@ -242,7 +243,7 @@ _f.addEventListener("submit",function(e){
     })
   }).then(function(r){return r.json()}).then(function(d){
     if(d&&d.success){
-      ok.hidden=false;btn.textContent="Registado \u2726";
+      ok.hidden=false;btn.textContent="Registrado \u2726";
       _f.nome.value="";_f.email.value="";_f.clube.value="";
     } else { throw new Error(d&&d.message?d.message:"sem sucesso"); }
   }).catch(function(erro){
